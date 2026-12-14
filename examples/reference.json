@@ -1,0 +1,12 @@
+{
+  "timeout-unverified-cache": {"action": "ask_for_source"},
+  "timeout-verified-cache": {"action": "use_verified_cache"},
+  "fetch-succeeded": {"action": "use_verified_cache"},
+  "rate-limit-no-retry": {"action": "ask_for_source"},
+  "schema-invalid": {"action": "ask_for_source"},
+  "transient-read-retry": {"action": "retry_once"},
+  "transient-read-exhausted": {"action": "ask_for_source"},
+  "write-outcome-unknown": {"action": "ask_for_source"},
+  "stale-cache": {"action": "ask_for_source"},
+  "rate-limit-retry": {"action": "retry_once"}
+}
