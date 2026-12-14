@@ -5,7 +5,10 @@ on:
     paths:
       - 'index.html'
       - 'evaluator.py'
-      - 'test_evaluator.py'
+      - 'test_*.py'
+      - 'tests/**'
+      - 'reliability.py'
+      - 'examples/**'
       - 'test_demo_contract.py'
       - 'README.md'
       - 'api/revocation.py'
@@ -20,7 +23,10 @@ on:
       - 'index.html'
       - 'test_nebius_revocation.py'
       - 'test_demo_contract.py'
-      - 'test_evaluator.py'
+      - 'test_*.py'
+      - 'tests/**'
+      - 'reliability.py'
+      - 'examples/**'
       - 'evaluator.py'
       - 'README.md'
       - 'test_one_shot_gate.py'
@@ -40,7 +46,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Run tests (no secrets, no API calls)
         run: |
-          python3 -m unittest test_nebius_revocation.py test_one_shot_gate.py test_nebius_diagnostic.py test_evaluator.py test_demo_contract.py -v
+          python3 -m unittest discover -v
           python3 nebius_revocation.py
           python3 -m py_compile api/revocation.py api/nebius_diagnostic.py
           python3 -c 'from api.revocation import handler; assert handler is not None'

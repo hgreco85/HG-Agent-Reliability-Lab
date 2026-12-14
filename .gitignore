@@ -9,3 +9,7 @@ htmlcov/
 *.webm
 *.png
 *.jpg
+
+# Local policy decisions and receipts
+responses.json
+*.jsonl
